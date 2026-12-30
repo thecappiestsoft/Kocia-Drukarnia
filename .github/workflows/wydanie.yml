@@ -1,0 +1,126 @@
+# Buduje wersje na Windows, macOS i Linux i wystawia je w Releases.
+# Uruchomienie: Actions > Nowe wydanie > Run workflow > wpisz numer wersji.
+name: Nowe wydanie
+
+on:
+  workflow_dispatch:
+    inputs:
+      wersja:
+        description: "Numer wersji, np. 1.0.0"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+env:
+  WERSJA: ${{ inputs.wersja }}
+  PYTHONUTF8: "1"
+
+jobs:
+  numer:
+    name: Sprawdź numer wersji
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [[ "$WERSJA" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Wpisz numer w postaci 1.0.0"; exit 1; }
+
+  windows:
+    name: Windows
+    needs: numer
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          architecture: x64
+      - name: Złóż paczkę z oficjalnym Pythonem
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $p = "paczka/KociaDrukarnia"
+          New-Item -ItemType Directory -Force "$p/python/Lib/site-packages" | Out-Null
+          $v = python -c "import platform; print(platform.python_version())"
+          Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile python.zip
+          Expand-Archive python.zip "$p/python"
+          $pth = Get-ChildItem "$p/python/python3*._pth"
+          "$($pth.BaseName).zip", ".", "Lib/site-packages", ".." | Set-Content -Encoding ascii $pth
+          python -m pip install --only-binary :all: --target "$p/python/Lib/site-packages" -r requirements.txt
+          Copy-Item -Recurse kocia, timiniprint, licencje, START.bat, CZYTAJ.txt, README.txt, LICENSE, NOTICE $p
+          Copy-Item "$p/python/LICENSE.txt" "$p/licencje/Python-LICENSE.txt"
+      - name: Wypróbuj paczkę
+        run: |
+          python narzedzia/proba.py "$PWD/paczka/KociaDrukarnia/python/python.exe" -m kocia
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem paczka -Recurse -Directory -Filter __pycache__ | Remove-Item -Recurse -Force
+          Compress-Archive paczka/KociaDrukarnia Kocia-Drukarnia-Windows.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Windows
+          path: Kocia-Drukarnia-Windows.zip
+          if-no-files-found: error
+
+  mac-linux:
+    name: ${{ matrix.nazwa }}
+    needs: numer
+    runs-on: ${{ matrix.system }}
+    strategy:
+      matrix:
+        include:
+          - { system: macos-15, nazwa: macOS-Apple-Silicon }
+          - { system: macos-15-intel, nazwa: macOS-Intel }
+          - { system: ubuntu-22.04, nazwa: Linux }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Zbuduj program
+        run: |
+          python -m pip install -r requirements.txt "pyinstaller>=6.0,<7"
+          python narzedzia/licencje.py
+          python -m PyInstaller --noconfirm narzedzia/paczka.spec
+      - name: Wypróbuj i spakuj (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          python narzedzia/proba.py "dist/Kocia Drukarnia.app/Contents/MacOS/Kocia-Drukarnia"
+          codesign --verify --deep "dist/Kocia Drukarnia.app"
+          ditto -c -k --keepParent "dist/Kocia Drukarnia.app" "Kocia-Drukarnia-${{ matrix.nazwa }}.zip"
+      - name: Wypróbuj i spakuj (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          python narzedzia/proba.py dist/Kocia-Drukarnia/Kocia-Drukarnia
+          cp CZYTAJ.txt README.txt dist/Kocia-Drukarnia/
+          tar -czf Kocia-Drukarnia-Linux.tar.gz -C dist Kocia-Drukarnia
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.nazwa }}
+          path: Kocia-Drukarnia-*.*
+          if-no-files-found: error
+
+  wydanie:
+    name: Wystaw w Releases
+    needs: [windows, mac-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: pliki
+          merge-multiple: true
+      - name: Utwórz wydanie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd pliki && sha256sum Kocia-Drukarnia-* > SHA256SUMS.txt)
+          gh release create "v$WERSJA" pliki/* --target "$GITHUB_SHA" --latest --title "Kocia Drukarnia $WERSJA" --notes-file .github/opis-wydania.md

@@ -1,0 +1,158 @@
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2);font-weight:200 1000;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2);font-weight:200 1000;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin-ext.woff2);unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-ext.woff2);font-weight:400 700;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin.woff2);font-weight:400 700;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-2-latin-ext.woff2);font-weight:400 800;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-2-latin.woff2);font-weight:400 800;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Bangers";src:url(fonts/bangers-latin-ext.woff2);font-weight:400;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Bangers";src:url(fonts/bangers-latin.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico-latin-ext.woff2);font-weight:400;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Pacifico";src:url(fonts/pacifico-latin.woff2);font-weight:400;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-ext.woff2);font-weight:700;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin.woff2);font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Playfair Display";src:url(fonts/playfair-display-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--niebo:#cfe4f1;--tusz:#14213d;--cichy:#4a5a78;--linia:#a9c6d9;--brzeg:#506b80;--pole:#f4fafd;--pole2:#fff;--na-tuszu:#fff;--scena:#b5d3e5;color-scheme:light}
+:root[data-motyw=ciemny]{--niebo:#17223b;--tusz:#e6f0f8;--cichy:#a5b8d0;--linia:#3f5275;--brzeg:#7f95b8;--pole:#202e4c;--pole2:#2a3a5e;--na-tuszu:#14213d;--scena:#0f182c;color-scheme:dark}
+[data-kot=zolty]{--kot:#ffd23f}[data-kot=rozowy]{--kot:#ff9dbb}[data-kot=niebieski]{--kot:#5fa8f5}[data-kot=bialy]{--kot:#fbfbf6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--niebo);color:var(--tusz);font:500 0.9375rem/1.45 Nunito,"Segoe UI",sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,44vw,500px);height:100vh;max-width:1400px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:600 1.875rem/1 "Pixelify Sans",sans-serif;margin:0}
+h2{font-size:0.9375rem;font-weight:800;margin:0;padding-top:7px}
+button,select,input[type=text],input[type=number]{font:inherit;color:inherit;background:var(--pole);border:1.5px solid var(--brzeg);border-radius:8px;padding:6px 12px;min-height:36px}
+button{font-weight:700;cursor:pointer}
+h1{margin-right:auto!important}
+button:hover:not([aria-disabled=true]){border-color:var(--tusz)}
+[aria-disabled=true]{cursor:default;color:var(--cichy);border-style:dashed}
+:focus-visible{outline:3px solid var(--tusz);outline-offset:2px}
+input[type=range],input[type=checkbox]{accent-color:var(--tusz)}
+input[type=checkbox]{width:18px;height:18px;margin:0}
+.jezyk{display:flex}
+.jezyk button{min-height:32px;padding:3px 10px;font-size:0.8125rem;border-radius:8px 0 0 8px}
+.jezyk button+button{border-radius:0 8px 8px 0;border-left:0}
+.zakladki,.wybory{display:flex;flex-wrap:wrap;gap:6px}
+[aria-selected=true],[aria-pressed=true]{background:var(--tusz);color:var(--na-tuszu);border-color:var(--tusz)}
+.pasek{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.pasek label{display:flex;align-items:center;gap:8px;color:var(--cichy);max-width:100%;flex-wrap:wrap}
+.pasek label>*{color:var(--tusz)}
+.pasek input[type=range]{width:110px}
+textarea{flex:1;min-height:150px;width:100%;resize:none;scrollbar-width:thin;scrollbar-color:var(--brzeg) transparent;font:500 1.125rem/1.5 Nunito,sans-serif;color:inherit;background:var(--pole);border:1.5px solid var(--brzeg);border-radius:12px;padding:16px}
+.kot.kapi,[data-tryb=kapibara] #kot{display:none}
+[data-tryb=kapibara] .kot.kapi{display:block;fill:#a9723f}
+.kapi .ucho,.kapi .pysk{fill:#8a5a30}.kapi .nos{fill:#33231a}.kapi .mandarynka{fill:#f5912b}.kapi .lisc{fill:#4c8b3f}
+.kapi .usmiech{fill:none;stroke:#33231a;stroke-width:5;stroke-linecap:round}
+.kapi .oko{fill:#33231a}
+[data-tryb=kapibara] #wiersz-kot{display:none}
+#tryb-kapi{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 10px;font-size:0.8125rem}
+#tryb-kapi svg{width:24px;fill:currentColor}
+:root[data-tryb=kapibara]:not([data-motyw=kontrast]){--niebo:#dce8cf;--tusz:#33231a;--cichy:#5c4d3c;--linia:#b3c6a0;--brzeg:#5a6945;--pole:#f6faf0;--scena:#a5cbbd}
+:root[data-tryb=kapibara][data-motyw=ciemny]{--niebo:#241a13;--tusz:#f3e9dc;--cichy:#c6b39d;--linia:#5a4632;--brzeg:#a08667;--pole:#33261b;--pole2:#423223;--na-tuszu:#2b1c11;--scena:#17302b}
+[data-tryb=kapibara]:not([data-motyw=kontrast]) #drukuj:not([aria-disabled=true]){background:#f5912b;border-color:#f5912b;color:#2b1c11}
+.zrzut{flex:1;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:24px;background:var(--pole);border:2px dashed var(--cichy);border-radius:12px;cursor:pointer;overflow-wrap:anywhere}
+.zrzut:hover,.zrzut.nad{border-color:var(--tusz);background:var(--pole2)}
+.zrzut:focus-within{outline:3px solid var(--tusz);outline-offset:2px}
+.zrzut input{position:absolute;opacity:0;width:1px;height:1px}
+.zrzut strong{font-size:1.125rem}
+.zrzut span,.opis{color:var(--cichy)}
+.opis,.rada{margin:6px 0 0;max-width:62ch}
+output{font-variant-numeric:tabular-nums;text-align:right}
+
+.scena{display:flex;flex-direction:column;align-items:center;min-height:0;padding:0 16px 10px;background:var(--scena)}
+.tor{overscroll-behavior:none;flex:1;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;scrollbar-width:none}
+/* Rolka przycina wysuwający się papier, więc animacja nie wydłuża przewijania */
+.rolka{margin-top:auto;flex:none;width:456px;max-width:calc(100% - 8px);overflow:clip}
+.papier{background:#fff;padding:26px 0 6px;flex:none;clip-path:polygon(0 6px,2.5% 0,5% 6px,7.5% 0,10% 6px,12.5% 0,15% 6px,17.5% 0,20% 6px,22.5% 0,25% 6px,27.5% 0,30% 6px,32.5% 0,35% 6px,37.5% 0,40% 6px,42.5% 0,45% 6px,47.5% 0,50% 6px,52.5% 0,55% 6px,57.5% 0,60% 6px,62.5% 0,65% 6px,67.5% 0,70% 6px,72.5% 0,75% 6px,77.5% 0,80% 6px,82.5% 0,85% 6px,87.5% 0,90% 6px,92.5% 0,95% 6px,97.5% 0,100% 6px,100% 100%,0 100%)}
+.papier img{display:block;width:84.2%;margin:auto;image-rendering:auto}
+#pusto{margin:30px 60px;text-align:center;color:#4a5a78}
+.drukuje .papier{animation:wysuw var(--czas,3s) linear}
+@keyframes wysuw{from{transform:translateY(min(100%,70vh))}to{transform:none}}
+.kot{position:relative;z-index:1;display:block;width:100%;max-width:468px;flex:none;fill:var(--kot);pointer-events:none}
+.oko{fill:#14213d;transform-box:fill-box;transform-origin:center;transform:scaleY(.12);transition:transform .2s}
+.polaczony .oko{transform:none}
+.druk label{display:flex;align-items:center;gap:8px}
+.zwierzak{position:relative;flex:none;width:100%;max-width:468px}
+.papier-tyl{position:absolute;top:0;left:50%;translate:-50% 0;width:min(456px,100% - 8px);height:28%;background:#fff}
+[data-tryb=kapibara] .papier-tyl{height:55%}
+.druk,.stan{display:flex;align-items:center;gap:10px;width:100%;max-width:468px;padding-top:12px}
+.stan{flex-wrap:wrap;gap:6px 8px;font-weight:700}
+.stan span{flex:1 1 120px}
+.stan button{min-height:32px;padding:3px 10px;font-size:.8125rem}
+#kopie{width:62px}
+#drukuj:not([aria-disabled=true]){background:var(--tusz);color:var(--na-tuszu);border-color:var(--tusz)}
+#drukuj{flex:1 1 0;min-height:54px;font-size:1.1875rem;font-weight:800;white-space:normal;border-radius:12px}
+#otworz-ust{min-height:32px;padding:3px 10px;font-size:0.8125rem}
+dialog{width:min(620px,94vw);border:0;border-radius:16px;padding:26px 28px;background:var(--niebo);color:inherit}
+dialog::backdrop{background:#0b1222a6}
+dialog h2{font:800 1.5rem/1.2 Nunito,sans-serif;padding:0 0 8px}
+.opcja{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px 0;border-bottom:1.5px solid var(--linia);font-weight:700}
+div.opcja{flex-wrap:wrap}
+.opcja small{display:block;font-size:0.875rem;font-weight:500;color:var(--cichy)}
+.zakres{display:flex;align-items:center;gap:10px;white-space:nowrap}.zakres output{width:52px}
+.opcja input{flex:none}
+.opcja button{display:flex;align-items:center;gap:7px}
+.opcja i{width:14px;height:14px;border-radius:4px;border:1.5px solid #14213d}
+[data-w=zolty] i{background:#ffd23f}[data-w=rozowy] i{background:#ff9dbb}[data-w=niebieski] i{background:#5fa8f5}[data-w=bialy] i{background:#fbfbf6}
+dialog .pasek{justify-content:space-between;padding-top:18px}
+.glowny{background:var(--tusz);color:var(--na-tuszu);border-color:var(--tusz)}
+.tresc .opis{margin:0;font-size:0.875rem}
+.praca{padding:20px 32px;display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--brzeg) transparent}
+.tresc{display:flex;flex-direction:column;gap:8px;flex:1 1 0;min-height:150px}
+footer{flex:none;width:100%;max-width:468px;padding-top:8px;text-align:center;font-size:.8125rem;color:var(--tusz)}
+footer a{color:inherit;font-weight:700;text-underline-offset:2px;display:inline-block;min-height:24px;line-height:24px}
+footer a:hover{text-decoration-thickness:2px}
+.narzedzia{flex:none;display:flex;flex-direction:column;gap:12px}
+/* Każde menu ma tę samą wysokość, szerokość i kolumny, więc nic nie skacze przy zmianie zakładki */
+.narzedzia>[role=tabpanel]:not([hidden]){height:216px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px}
+.pole{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:36px}
+.pole>*{min-width:0}.pole select,.pole input{width:100%;margin:0}
+.pole output{width:44px}
+.pole>:nth-child(2):last-child{grid-column:2/-1}
+.ptaszek{display:flex;align-items:center;gap:12px;min-height:36px}
+.trzy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trzy button{padding-inline:6px;overflow-wrap:anywhere}
+#np-jakosc h2{padding:0}
+#np-jakosc .opis{margin:0;min-height:2.8em;font-size:.875rem}
+#np-wstaw .opis{margin:0;font-size:.875rem}
+#nowy-profil:has(#usun-profil:not([hidden])){grid-template-columns:104px minmax(0,1fr) auto auto}
+@media(min-width:961px){header{flex-wrap:nowrap;min-height:32px}header h1{white-space:nowrap}[data-tryb=kapibara] header h1{font-size:clamp(1.375rem,2.45vw,1.875rem)}}
+.wzory{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wzory button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;font-size:.75rem;line-height:1.15;min-width:0}
+.wzory canvas{display:block;border-radius:4px;max-width:100%}
+#ramki button{height:88px}
+#linie button{height:56px}
+.pod{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pod>button{min-height:32px;padding:3px 10px;font-size:.875rem}
+.pod{flex-wrap:wrap}
+.glowne button{min-width:110px;font-size:1.0625rem;padding:8px 18px}
+#paski{gap:0 4px;border-bottom:2px solid var(--brzeg)}
+#paski button{background:none;border:0;border-bottom:4px solid transparent;border-radius:6px 6px 0 0;color:var(--cichy)}
+#paski button:hover{color:var(--tusz)}
+#paski [aria-selected=true]{color:var(--tusz);border-bottom-color:var(--tusz)}
+input[type=range]{min-height:24px}
+input[type=checkbox]{width:24px;height:24px}
+.rada button{margin-top:4px}
+dialog h3{font-size:1.0625rem;margin:20px 0 0}
+dialog h2+h3{margin-top:8px}
+.tylko-glos{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#dymek{position:fixed;right:max(16px,calc((100vw - 1400px)/2 + 16px));top:16px;z-index:9;width:min(468px,92vw);display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--tusz);color:var(--na-tuszu);padding:12px 14px 12px 20px;border-radius:12px;font-weight:700}
+#dymek p{margin:0;overflow-wrap:anywhere}
+#dymek button{background:none;color:inherit;border-color:currentColor}
+#dymek button:focus-visible{outline-color:var(--na-tuszu);outline-offset:-5px}
+:root[data-motyw=kontrast]{--niebo:#000;--scena:#000;--tusz:#fff;--cichy:#fff;--linia:#fff;--brzeg:#fff;--pole:#000;--pole2:#222;--na-tuszu:#000;color-scheme:dark}
+[data-motyw=kontrast] :focus-visible{outline:4px solid #ffe600}
+[data-motyw=kontrast] .scena{border-left:2px solid #fff}
+[data-motyw=kontrast] dialog,[data-motyw=kontrast] #dymek{border:2px solid #fff}
+@media(forced-colors:active){[aria-pressed=true],[aria-selected=true]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}.papier,.kot{forced-color-adjust:none}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr);height:auto}.praca{padding:20px 16px;overflow:visible}.tresc{flex:none;height:260px}.narzedzia>[role=tabpanel]:not([hidden]){height:auto;min-height:216px}.scena{padding-top:20px}.tor{max-height:70vh;flex:none}}
+@media(max-width:960px){#dymek{top:auto;bottom:16px}}
+@media(max-width:480px){.wzory{grid-template-columns:repeat(4,minmax(0,1fr))}.pole{grid-template-columns:88px minmax(0,1fr) auto}#nowy-profil{grid-template-columns:minmax(0,1fr) auto}#nowy-profil label{grid-column:1/-1}select,input[type=text]{max-width:100%}.opcja{flex-wrap:wrap}dialog{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:961px){html,body{height:100%;overflow:hidden;overscroll-behavior:none}}
+@media(min-width:961px) and (max-height:620px){.tresc{flex:none;height:150px}}
+/* Przewija się dopiero przy wielu własnych profilach; margines chroni obwódkę fokusu */
+.narzedzia>#np-jakosc:not([hidden]){overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--brzeg) transparent;margin:-6px;padding:6px;height:228px}

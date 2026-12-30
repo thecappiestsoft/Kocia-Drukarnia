@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kocia Drukarnia: print to a mini printer from your computer</title>
+<meta name="description" content="A free app for small Bluetooth thermal printers such as the Drukuś (PD01). Notes, images, PDFs and printing from Word.">
+<meta name="repozytorium" content="">
+<link rel="alternate" hreflang="pl" href="../">
+<link rel="alternate" hreflang="en" href="./">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3l8 6h10l8-6v17q0 9-9 9h-8q-9 0-9-9z' fill='%23ffd23f'/%3E%3Cpath d='M9 15h3v5H9zM20 15h3v5h-3z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styl.css">
+</head>
+<body>
+<a class="przeskocz" href="#tresc">Skip to content</a>
+<header class="szer gora">
+  <a class="nazwa" href="./">Kocia Drukarnia</a>
+  <nav aria-label="Menu"><a href="#pobierz">Download</a><a href="#poradnik">Tutorial</a><a href="#pytania">Questions</a></nav>
+  <button class="kapi-guzik" id="kapi" type="button" lang="en" aria-pressed="false" hidden>Capybara mode</button>
+  <div class="jezyk" role="group" aria-label="Language"><a href="../" lang="pl" hreflang="pl" aria-label="Polski, PL">PL</a><a href="./" lang="en" hreflang="en" aria-label="English, EN" aria-current="true">EN</a></div>
+</header>
+<main id="tresc">
+  <div class="szer start">
+    <div>
+      <h1>A tiny printer that works with your computer</h1>
+      <p>Kocia Drukarnia (“Cat Print Shop”) connects your computer to a small Bluetooth thermal printer such as the Drukuś (PD01). Write a note or drop in a file, check the preview and print.</p>
+      <div class="obok"><a class="pobierz" id="glowny" href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip" data-mac="Download for Mac" data-linux="Download for Linux" data-inne="See the downloads">Download for Windows</a><a href="#poradnik"><strong>See the tutorial</strong></a></div>
+      <p class="male">Free, with no account and no ads. Mac and Linux versions are available too.</p>
+    </div>
+    <div class="drukarka">
+      <div class="rolka"><textarea class="kartka" aria-label="Try a note" aria-describedby="pod-kartka" maxlength="110" spellcheck="false">Hello!
+Click and write
+something here.</textarea></div>
+      <div class="zwierz"><svg class="kot" viewBox="0 0 468 184" aria-hidden="true">
+      <path fill="#ffd23f" d="M0 0L144 52H324L468 0V104Q468 184 380 184H88Q0 184 0 104Z"/>
+      <rect fill="#14213d" x="116" y="84" width="38" height="60"/><rect fill="#14213d" x="314" y="84" width="38" height="60"/>
+    </svg><svg class="kapi" viewBox="0 0 468 184" aria-hidden="true">
+      <circle fill="#8a5a30" cx="62" cy="50" r="34"/><circle fill="#8a5a30" cx="406" cy="50" r="34"/>
+      <path fill="#a9723f" d="M0 100Q0 44 70 44H398Q468 44 468 100V112Q468 184 384 184H84Q0 184 0 112Z"/>
+      <circle fill="#f5912b" cx="234" cy="30" r="23"/><path fill="#4c8b3f" d="M236 9Q250 -4 268 6Q256 19 236 9Z"/>
+      <path fill="#8a5a30" d="M128 184V126Q128 88 176 88H292Q340 88 340 126V184Z"/>
+      <ellipse fill="#33231a" cx="200" cy="112" rx="11" ry="8"/><ellipse fill="#33231a" cx="268" cy="112" rx="11" ry="8"/>
+      <path fill="none" stroke="#33231a" stroke-width="5" stroke-linecap="round" d="M234 128V148M198 146Q216 162 234 148Q252 162 270 146"/>
+      <rect fill="#33231a" x="76" y="84" width="22" height="30" rx="11"/><rect fill="#33231a" x="370" y="84" width="22" height="30" rx="11"/>
+    </svg></div>
+      <p class="pod-kartka" id="pod-kartka">Just for fun: nothing gets printed from this page.</p>
+    </div>
+  </div>
+
+  <section class="ton">
+    <div class="szer co">
+      <div>
+        <h2>What it does</h2>
+        <dl>
+          <div><dt>Shows the print before you print</dt><dd>Dot by dot, with the paper length in centimetres.</dd></div>
+          <div><dt>Prints notes and files</dt><dd>To-do lists, images, PDFs and TXT files. It can copy text out of a PDF in larger letters.</dd></div>
+          <div><dt>Decorates</dt><dd>Eleven frames, decorative lines, black banners and eight fonts.</dd></div>
+          <div><dt>Works as a regular Windows printer</dt><dd>Choose “Drukus” in Word and the print lands in the preview.</dd></div>
+          <div><dt>Has a Capybara mode</dt><dd>A capybara with a tangerine replaces the cat. Try the button at the top of this page.</dd></div>
+        </dl>
+      </div>
+      <img class="zrzut" src="../obrazy/kapibara-en.webp" width="1620" height="1140" loading="lazy" alt="The app in Capybara mode: a note on the left and its paper preview on the right">
+    </div>
+  </section>
+
+  <section id="pobierz">
+    <div class="szer">
+      <div class="wstep"><h2>Download</h2><p>Each package has everything you need inside. There is nothing else to install.</p></div>
+      <table class="pliki">
+        <thead><tr><th scope="col">System</th><th scope="col">File</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Windows 10 and 11</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip">Kocia-Drukarnia-Windows.zip</a></td></tr>
+        <tr><th scope="row">Mac with an Apple processor (M1 or newer)</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-macOS-Apple-Silicon.zip">Kocia-Drukarnia-macOS-Apple-Silicon.zip</a></td></tr>
+        <tr><th scope="row">Mac with an Intel processor</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-macOS-Intel.zip">Kocia-Drukarnia-macOS-Intel.zip</a></td></tr>
+        <tr><th scope="row">Linux (x86_64)</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Linux.tar.gz">Kocia-Drukarnia-Linux.tar.gz</a></td></tr>
+        </tbody>
+      </table>
+      <p>The Windows version has been used with a real PD01 printer. The Mac and Linux versions have only been through automated checks so far, so let us know how they work.</p>
+      <p><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="/releases">All releases on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="ton" id="poradnik">
+    <div class="szer">
+      <div class="wstep"><h2>Tutorial: Windows step by step</h2><p>From download to first print. Have your printer, a roll of thermal paper and a computer with Bluetooth ready.</p></div>
+      <ol class="kroki">
+      <li>
+        <h3>Download and extract</h3>
+        <p>Download <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip">Kocia-Drukarnia-Windows.zip</a>. Right-click the file and choose <strong>Extract All</strong>. Pick a folder where the app should stay, such as Documents.</p>
+        <p>Don’t start the app from inside the ZIP file, because it won’t work.</p>
+      </li>
+      <li>
+        <h3>Get the printer ready</h3>
+        <p>Charge it, put in a paper roll, turn it on and place it near the computer. Close the Fun Print app on your phone, as the printer usually connects to one device at a time.</p>
+        <p>Turn on Bluetooth on the computer: <strong>Settings → Bluetooth &amp; devices</strong>.</p>
+      </li>
+      <li>
+        <h3>Run START.bat</h3>
+        <p>Open the extracted folder and double-click the file <code>START.bat</code>. Windows may show it as just START.</p><div class="uwaga"><p><strong>Does Windows warn about an unknown publisher?</strong> The app has no paid signature, so this window may appear.</p>
+        <p>If you got the file from this page, choose “More info”, then “Run anyway”. On a school or work computer, ask the administrator first.</p></div>
+      </li>
+      <li>
+        <h3>Click “Let’s go”</h3>
+        <p>The app adds the Drukus printer to Windows, creates a desktop shortcut and connects to the printer. Windows asks once for administrator permission.</p>
+        <p>When the cat opens its eyes, the printer is connected. Next time, just use the desktop shortcut.</p>
+        <img class="zrzut okno" src="../obrazy/start-en.webp" width="930" height="537" loading="lazy" alt="The “Hi! Let’s set up your printer” window with three ticked options and a Let’s go button">
+      </li>
+      <li>
+        <h3>Write something and print</h3>
+        <p>Write on the left and see the paper on the right straight away. The button shows how long the print is. Click it or press <strong>Ctrl+Enter</strong>.</p>
+        <p>To print an image or a PDF, go to the <strong>File</strong> tab and drop it into the window.</p>
+        <img class="zrzut" src="../obrazy/notatka-en.webp" width="1620" height="1140" loading="lazy" alt="The app window: a shopping list on the left, its paper preview on the right, and a Print button below">
+      </li>
+      <li>
+        <h3>Add decorations</h3>
+        <p>The <strong>Insert</strong> tab has headings, lists, black banners and lines, and the <strong>Frame</strong> tab has ready-made frames. Ctrl+Z undoes what you insert into the note.</p>
+        <p>Is the print too pale? Choose “Best” in the <strong>Quality</strong> tab.</p>
+        <img class="zrzut" src="../obrazy/ozdoby-en.webp" width="1620" height="1140" loading="lazy" alt="The Frame tab with frame thumbnails and a preview of a poster with a star frame">
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="szer dwa">
+      <div><h2>Printing from Word</h2><ol><li>Keep Kocia Drukarnia open.</li><li>In Word, choose <strong>File → Print</strong> and the printer called <strong>Drukus</strong>.</li><li>Click <strong>Print</strong>. The document shows up in the app’s preview.</li><li>Check the preview and click <strong>Print</strong> in the app.</li></ol><p>The paper is narrow, so an A4 page comes out tiny. Use a larger font in Word, or click “Copy text to a note” in the app.</p></div>
+      <div><h2>Mac and Linux</h2><ol><li><strong>Mac:</strong> extract the file and move the app to Applications. The system blocks it the first time, because it isn’t signed with Apple.</li><li>Go to <strong>System Settings → Privacy &amp; Security</strong>, choose “Open Anyway” and allow Bluetooth.</li><li><strong>Linux:</strong> extract the archive and run the file <code>Kocia-Drukarnia</code>. You need working Bluetooth (BlueZ).</li></ol><p>The Drukus system printer is Windows only. On Mac and Linux, save the document as a PDF and open it in the app.</p></div>
+    </div>
+  </section>
+
+  <section class="ton" id="pytania">
+    <div class="szer">
+      <div class="wstep"><h2>Questions and problems</h2></div>
+      <details><summary>The app can’t see the printer</summary><p>Check that it’s turned on, charged and nearby. Close Fun Print on your phone. If that doesn’t help, turn the computer’s Bluetooth and the printer off and on.</p></details>
+      <details><summary>The paper comes out blank</summary><p>Thermal paper prints on one side only. Turn the roll around.</p></details>
+      <details><summary>Which paper should I buy?</summary><p>The Drukuś (PD01) takes thermal rolls that are 57 mm wide with a small diameter. Prints fade over time, so take a photo of anything important.</p></details>
+      <details><summary>Will my printer work?</summary><p>The app was tested with the PD01, sold in Poland as Drukuś. It uses the model list from <a href="https://github.com/Dejniel/TiMini-Print">TiMini Print</a>, so other printers may work too, but only over Bluetooth LE and with no guarantee.</p></details>
+      <details><summary>Nothing opens</summary><p>In your user folder, find the folder <code>KociaDrukarnia-dane</code> and the file <code>dziennik.txt</code> inside it. Describe the problem in <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="/issues">Issues on GitHub</a> and include the end of that file. First remove anything you don’t want to show, such as your user name.</p></details>
+      <details><summary>What happens to my files?</summary><p>They stay on your computer. The app doesn’t send them to the internet, needs no account and collects no statistics.</p></details>
+      <details><summary>How do I remove the app?</summary><p>In the app’s settings, choose “Remove printer from Windows”. Then delete the app folder, the <code>KociaDrukarnia-dane</code> folder and the desktop shortcut.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="szer oprojekcie"><h2>About the project</h2><p>Kocia Drukarnia is an open project under the Apache 2.0 licence. You can use, change and share it. <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="">The code is on GitHub</a>.</p><p>Printer support comes from <a href="https://github.com/Dejniel/TiMini-Print">TiMini Print</a>, © 2026 Daniel Banecki. The interface and this page were made with the help of AI (Claude by Anthropic). The app itself doesn’t use AI.</p><p>This is an unofficial project, not affiliated with the author of TiMini Print or the printer maker.</p></div>
+  </section>
+</main>
+<footer><div class="szer"><span>© 2026 <a href="https://cappysoft.pl/">CappySoft.pl</a></span><a href="https://github.com/Dejniel/TiMini-Print">Printer support: TiMini Print</a></div></footer>
+<script src="../skrypt.js"></script>
+</body>
+</html>

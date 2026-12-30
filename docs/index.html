@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kocia Drukarnia: drukuj na małej drukarce z komputera</title>
+<meta name="description" content="Darmowy program do małych drukarek termicznych z Bluetooth, takich jak Drukuś (PD01). Notatki, obrazki, PDF-y i druk z Worda.">
+<meta name="repozytorium" content="">
+<link rel="alternate" hreflang="pl" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3l8 6h10l8-6v17q0 9-9 9h-8q-9 0-9-9z' fill='%23ffd23f'/%3E%3Cpath d='M9 15h3v5H9zM20 15h3v5h-3z' fill='%2314213d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<a class="przeskocz" href="#tresc">Przejdź do treści</a>
+<header class="szer gora">
+  <a class="nazwa" href="./">Kocia Drukarnia</a>
+  <nav aria-label="Menu"><a href="#pobierz">Pobierz</a><a href="#poradnik">Poradnik</a><a href="#pytania">Pytania</a></nav>
+  <button class="kapi-guzik" id="kapi" type="button" lang="en" aria-pressed="false" hidden>Capybara mode</button>
+  <div class="jezyk" role="group" aria-label="Język"><a href="./" lang="pl" hreflang="pl" aria-label="Polski, PL" aria-current="true">PL</a><a href="en/" lang="en" hreflang="en" aria-label="English, EN">EN</a></div>
+</header>
+<main id="tresc">
+  <div class="szer start">
+    <div>
+      <h1>Mała drukarka, a&nbsp;działa z komputerem</h1>
+      <p>Kocia Drukarnia łączy komputer z małą drukarką termiczną na Bluetooth, taką jak Drukuś (PD01). Piszesz notatkę albo wrzucasz plik, widzisz podgląd i drukujesz.</p>
+      <div class="obok"><a class="pobierz" id="glowny" href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip" data-mac="Pobierz na Maca" data-linux="Pobierz na Linuksa" data-inne="Zobacz pliki do pobrania">Pobierz na Windows</a><a href="#poradnik"><strong>Zobacz poradnik</strong></a></div>
+      <p class="male">Za darmo, bez konta i bez reklam. Są też wersje na Maca i Linuksa.</p>
+    </div>
+    <div class="drukarka">
+      <div class="rolka"><textarea class="kartka" aria-label="Notatka na próbę" aria-describedby="pod-kartka" maxlength="110" spellcheck="false">Cześć!
+Kliknij i napisz
+coś na kartce.</textarea></div>
+      <div class="zwierz"><svg class="kot" viewBox="0 0 468 184" aria-hidden="true">
+      <path fill="#ffd23f" d="M0 0L144 52H324L468 0V104Q468 184 380 184H88Q0 184 0 104Z"/>
+      <rect fill="#14213d" x="116" y="84" width="38" height="60"/><rect fill="#14213d" x="314" y="84" width="38" height="60"/>
+    </svg><svg class="kapi" viewBox="0 0 468 184" aria-hidden="true">
+      <circle fill="#8a5a30" cx="62" cy="50" r="34"/><circle fill="#8a5a30" cx="406" cy="50" r="34"/>
+      <path fill="#a9723f" d="M0 100Q0 44 70 44H398Q468 44 468 100V112Q468 184 384 184H84Q0 184 0 112Z"/>
+      <circle fill="#f5912b" cx="234" cy="30" r="23"/><path fill="#4c8b3f" d="M236 9Q250 -4 268 6Q256 19 236 9Z"/>
+      <path fill="#8a5a30" d="M128 184V126Q128 88 176 88H292Q340 88 340 126V184Z"/>
+      <ellipse fill="#33231a" cx="200" cy="112" rx="11" ry="8"/><ellipse fill="#33231a" cx="268" cy="112" rx="11" ry="8"/>
+      <path fill="none" stroke="#33231a" stroke-width="5" stroke-linecap="round" d="M234 128V148M198 146Q216 162 234 148Q252 162 270 146"/>
+      <rect fill="#33231a" x="76" y="84" width="22" height="30" rx="11"/><rect fill="#33231a" x="370" y="84" width="22" height="30" rx="11"/>
+    </svg></div>
+      <p class="pod-kartka" id="pod-kartka">To tylko zabawa na stronie, stąd nic się nie wydrukuje.</p>
+    </div>
+  </div>
+
+  <section class="ton">
+    <div class="szer co">
+      <div>
+        <h2>Co potrafi</h2>
+        <dl>
+          <div><dt>Pokazuje wydruk przed drukowaniem</dt><dd>Kropka po kropce, razem z długością papieru w centymetrach.</dd></div>
+          <div><dt>Drukuje notatki i pliki</dt><dd>Listy zadań, obrazki, PDF-y i pliki TXT. Tekst z PDF-a przepisze większymi literami.</dd></div>
+          <div><dt>Ozdabia</dt><dd>Jedenaście ramek, ozdobne linie, czarne paski i osiem krojów pisma z polskimi literami.</dd></div>
+          <div><dt>Działa jak zwykła drukarka w Windows</dt><dd>Wybierasz „Drukus” w Wordzie, a wydruk trafia do podglądu.</dd></div>
+          <div><dt>Ma Capybara mode</dt><dd>Kota zastępuje kapibara z mandarynką. Wypróbuj przycisk na górze strony.</dd></div>
+        </dl>
+      </div>
+      <img class="zrzut" src="obrazy/kapibara-pl.webp" width="1620" height="1140" loading="lazy" alt="Okno programu w trybie kapibary: po lewej notatka, po prawej jej podgląd na papierze">
+    </div>
+  </section>
+
+  <section id="pobierz">
+    <div class="szer">
+      <div class="wstep"><h2>Pobierz</h2><p>W każdej paczce jest wszystko, czego potrzeba. Niczego nie trzeba doinstalowywać.</p></div>
+      <table class="pliki">
+        <thead><tr><th scope="col">System</th><th scope="col">Plik</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Windows 10 i 11</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip">Kocia-Drukarnia-Windows.zip</a></td></tr>
+        <tr><th scope="row">Mac z procesorem Apple (M1 i nowsze)</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-macOS-Apple-Silicon.zip">Kocia-Drukarnia-macOS-Apple-Silicon.zip</a></td></tr>
+        <tr><th scope="row">Mac z procesorem Intel</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-macOS-Intel.zip">Kocia-Drukarnia-macOS-Intel.zip</a></td></tr>
+        <tr><th scope="row">Linux (x86_64)</th><td><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Linux.tar.gz">Kocia-Drukarnia-Linux.tar.gz</a></td></tr>
+        </tbody>
+      </table>
+      <p>Wersja na Windows była używana z prawdziwą drukarką PD01. Wersje na Maca i Linuksa przeszły dotąd tylko próby automatyczne, więc daj znać, jak działają.</p>
+      <p><a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="/releases">Wszystkie wydania na GitHubie</a></p>
+    </div>
+  </section>
+
+  <section class="ton" id="poradnik">
+    <div class="szer">
+      <div class="wstep"><h2>Poradnik: Windows krok po kroku</h2><p>Od pobrania do pierwszego wydruku. Przygotuj drukarkę, rolkę papieru termicznego i komputer z Bluetooth.</p></div>
+      <ol class="kroki">
+      <li>
+        <h3>Pobierz i rozpakuj</h3>
+        <p>Pobierz <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-plik="Kocia-Drukarnia-Windows.zip">Kocia-Drukarnia-Windows.zip</a>. Kliknij plik prawym przyciskiem i wybierz <strong>Wyodrębnij wszystkie</strong>. Wybierz folder, w którym program ma zostać, na przykład Dokumenty.</p>
+        <p>Nie uruchamiaj programu z wnętrza pliku ZIP, bo nie zadziała.</p>
+      </li>
+      <li>
+        <h3>Przygotuj drukarkę</h3>
+        <p>Naładuj ją, włóż rolkę, włącz i postaw blisko komputera. W telefonie zamknij aplikację Fun Print, bo drukarka zwykle łączy się tylko z jednym urządzeniem naraz.</p>
+        <p>W komputerze włącz Bluetooth: <strong>Ustawienia → Bluetooth i urządzenia</strong>.</p>
+      </li>
+      <li>
+        <h3>Uruchom START.bat</h3>
+        <p>Otwórz rozpakowany folder i kliknij dwa razy plik <code>START.bat</code>. Windows może go pokazać jako samo START.</p><div class="uwaga"><p><strong>Windows ostrzega o nieznanym wydawcy?</strong> Program nie ma płatnego podpisu, więc takie okno może się pojawić.</p>
+        <p>Jeśli masz plik z tej strony, wybierz „Więcej informacji”, a potem „Uruchom mimo to”. Na komputerze szkolnym lub służbowym zapytaj najpierw administratora.</p></div>
+      </li>
+      <li>
+        <h3>Kliknij „Zaczynamy”</h3>
+        <p>Program doda do Windows drukarkę Drukus, zrobi skrót na pulpicie i połączy się z drukarką. Windows raz zapyta o zgodę administratora.</p>
+        <p>Gdy kot otworzy oczy, drukarka jest połączona. Następnym razem wystarczy kliknąć skrót na pulpicie.</p>
+        <img class="zrzut okno" src="obrazy/start-pl.webp" width="930" height="537" loading="lazy" alt="Okno „Cześć! Przygotujmy drukarkę” z trzema zaznaczonymi opcjami i przyciskiem Zaczynamy">
+      </li>
+      <li>
+        <h3>Napisz coś i wydrukuj</h3>
+        <p>Pisz po lewej, a po prawej od razu widzisz papier. Na przycisku jest długość wydruku. Kliknij go albo naciśnij <strong>Ctrl+Enter</strong>.</p>
+        <p>Żeby wydrukować obrazek lub PDF, przejdź do zakładki <strong>Plik</strong> i upuść go w oknie.</p>
+        <img class="zrzut" src="obrazy/notatka-pl.webp" width="1620" height="1140" loading="lazy" alt="Okno programu: lista zakupów po lewej i jej podgląd na papierze po prawej, pod nim przycisk Drukuj 3,7 cm">
+      </li>
+      <li>
+        <h3>Dodaj ozdoby</h3>
+        <p>W zakładce <strong>Wstaw</strong> są nagłówki, listy, czarne paski i linie, a w zakładce <strong>Ramka</strong> gotowe ramki. Ctrl+Z cofa to, co wstawisz do notatki.</p>
+        <p>Wydruk za blady? W zakładce <strong>Jakość</strong> wybierz „Najlepsza”.</p>
+        <img class="zrzut" src="obrazy/ozdoby-pl.webp" width="1620" height="1140" loading="lazy" alt="Zakładka Ramka z miniaturami ramek i podgląd plakatu z ramką z gwiazdek">
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="szer dwa">
+      <div><h2>Drukowanie z Worda</h2><ol><li>Zostaw Kocią Drukarnię otwartą.</li><li>W Wordzie wybierz <strong>Plik → Drukuj</strong> i drukarkę <strong>Drukus</strong>.</li><li>Kliknij <strong>Drukuj</strong>. Dokument pojawi się w podglądzie programu.</li><li>Sprawdź podgląd i kliknij <strong>Drukuj</strong> w programie.</li></ol><p>Papier jest wąski, więc strona A4 wychodzi malutka. Ustaw w Wordzie większą czcionkę albo kliknij w programie „Przepisz tekst do notatki”.</p></div>
+      <div><h2>Mac i Linux</h2><ol><li><strong>Mac:</strong> rozpakuj plik i przenieś program do Aplikacji. Za pierwszym razem system go zablokuje, bo nie jest podpisany u Apple.</li><li>Wejdź w <strong>Ustawienia systemowe → Prywatność i ochrona</strong>, wybierz „Otwórz mimo to” i zgódź się na Bluetooth.</li><li><strong>Linux:</strong> rozpakuj archiwum i uruchom plik <code>Kocia-Drukarnia</code>. Potrzebny jest działający Bluetooth (BlueZ).</li></ol><p>Drukarka systemowa Drukus działa tylko w Windows. Na Macu i Linuksie zapisz dokument jako PDF i otwórz go w programie.</p></div>
+    </div>
+  </section>
+
+  <section class="ton" id="pytania">
+    <div class="szer">
+      <div class="wstep"><h2>Pytania i kłopoty</h2></div>
+      <details><summary>Program nie widzi drukarki</summary><p>Sprawdź, czy jest włączona, naładowana i stoi blisko. Zamknij Fun Print w telefonie. Jeśli to nie pomoże, wyłącz i włącz Bluetooth w komputerze oraz samą drukarkę.</p></details>
+      <details><summary>Papier wychodzi pusty</summary><p>Papier termiczny drukuje tylko z jednej strony. Odwróć rolkę.</p></details>
+      <details><summary>Jaki papier kupić?</summary><p>Do Drukusia (PD01) pasują rolki termiczne o szerokości 57 mm i małej średnicy. Wydruki z czasem blakną, więc ważniejsze rzeczy sfotografuj.</p></details>
+      <details><summary>Czy zadziała moja drukarka?</summary><p>Program sprawdzono z PD01, sprzedawaną jako Drukuś. Korzysta z listy modeli projektu <a href="https://github.com/Dejniel/TiMini-Print">TiMini Print</a>, więc może działać też z innymi drukarkami, ale tylko przez Bluetooth LE i bez gwarancji.</p></details>
+      <details><summary>Nic się nie otwiera</summary><p>W folderze użytkownika znajdź folder <code>KociaDrukarnia-dane</code>, a w nim plik <code>dziennik.txt</code>. Opisz kłopot w <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="/issues">zgłoszeniach na GitHubie</a> i dołącz koniec tego pliku. Usuń z niego wcześniej to, czego nie chcesz pokazywać, na przykład nazwę użytkownika.</p></details>
+      <details><summary>Co się dzieje z moimi plikami?</summary><p>Zostają na Twoim komputerze. Program nie wysyła ich do internetu, nie wymaga konta i nie zbiera statystyk.</p></details>
+      <details><summary>Jak usunąć program?</summary><p>W ustawieniach programu wybierz „Usuń drukarkę z Windows”. Potem skasuj folder programu, folder <code>KociaDrukarnia-dane</code> i skrót na pulpicie.</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="szer oprojekcie"><h2>O projekcie</h2><p>Kocia Drukarnia to otwarty projekt na licencji Apache 2.0. Możesz go używać, zmieniać i udostępniać. <a href="https://github.com/search?q=Kocia-Drukarnia&amp;type=repositories" data-repo="">Kod jest na GitHubie</a>.</p><p>Drukarki obsługuje <a href="https://github.com/Dejniel/TiMini-Print">TiMini Print</a>, © 2026 Daniel Banecki. Interfejs i ta strona powstały z pomocą AI (Claude firmy Anthropic). Sam program nie korzysta z AI.</p><p>To nieoficjalny projekt, niezwiązany z autorem TiMini Print ani z producentem drukarki.</p></div>
+  </section>
+</main>
+<footer><div class="szer"><span>© 2026 <a href="https://cappysoft.pl/">CappySoft.pl</a></span><a href="https://github.com/Dejniel/TiMini-Print">Obsługa drukarek: TiMini Print</a></div></footer>
+<script src="skrypt.js"></script>
+</body>
+</html>

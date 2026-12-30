@@ -1,0 +1,7 @@
+Pillow>=10
+pypdfium2>=4.30
+bleak>=1.0
+crc8>=0.2.0
+pyserial>=3.5
+platformdirs>=4.0
+packaging>=21.0
