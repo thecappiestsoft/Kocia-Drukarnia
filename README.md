@@ -1,5 +1,7 @@
 # Kocia Drukarnia
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [Kocia Drukarnia na CappySoft.pl](https://cappysoft.pl/2027/01/01/kocia-drukarnia/)
+
 **Polski** | [English](#english)
 
 Prosty program na Windows, Maca i Linuksa do małych drukarek termicznych z Bluetooth. Powstał z myślą o drukarce Drukuś (PD01).
@@ -72,6 +74,8 @@ To nieoficjalny projekt, niezwiązany z autorem TiMini-Print ani z producentem d
 ---
 
 ## English
+
+🌐 **Description, screenshots and tips for teachers:** [Kocia Drukarnia on CappySoft.pl](https://cappysoft.pl/en/2027/01/01/kocia-drukarnia-thermal-printer-app/)
 
 A simple app for Windows, Mac and Linux, made for small Bluetooth thermal printers, with the Drukuś (PD01) printer in mind.
 
