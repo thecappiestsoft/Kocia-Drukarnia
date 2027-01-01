@@ -69,6 +69,7 @@ jobs:
     needs: numer
     runs-on: ${{ matrix.system }}
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { system: macos-latest, nazwa: macOS-Apple-Silicon }
@@ -108,6 +109,8 @@ jobs:
   wydanie:
     name: Wystaw w Releases
     needs: [windows, mac-linux]
+    # Wydaje to, co się zbudowało: brak wolnego runnera macOS arm64 nie blokuje całego wydania.
+    if: ${{ always() && needs.windows.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -123,4 +126,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           (cd pliki && sha256sum Kocia-Drukarnia-* > SHA256SUMS.txt)
-          gh release create "v$WERSJA" pliki/* --target "$GITHUB_SHA" --latest --title "Kocia Drukarnia $WERSJA" --notes-file .github/opis-wydania.md
+          cp .github/opis-wydania.md opis.md
+          if [ ! -f pliki/Kocia-Drukarnia-macOS-Apple-Silicon.zip ]; then
+            printf '\n> Wersja dla Maca z procesorem Apple nie zbudowała się tym razem (brak wolnego serwera GitHuba). Do czasu kolejnego wydania na Macu z M1 i nowszym użyj wersji Intel – uruchomi się przez Rosettę.\n' >> opis.md
+          fi
+          gh release create "v$WERSJA" pliki/* --target "$GITHUB_SHA" --latest --title "Kocia Drukarnia $WERSJA" --notes-file opis.md
