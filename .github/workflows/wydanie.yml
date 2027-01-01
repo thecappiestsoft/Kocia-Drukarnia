@@ -71,7 +71,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - { system: macos-15, nazwa: macOS-Apple-Silicon }
+          - { system: macos-latest, nazwa: macOS-Apple-Silicon }
           - { system: macos-15-intel, nazwa: macOS-Intel }
           - { system: ubuntu-22.04, nazwa: Linux }
     defaults:
